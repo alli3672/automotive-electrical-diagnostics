@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Automotive Electrical Diagnostics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f1f4fb;
+      --blue-dark: #071633;
+      --blue-mid: #122c78;
+      --blue-light: #337dff;
+      --yellow: #ffcf4b;
+      --yellow-deep: #ffb326;
+      --green: #11c46a;
+      --green-deep: #00a856;
+      --magenta: #ae2cff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-soft: #e4e7f2;
+      --card-radius: 18px;
+      --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg-page);
+      padding: 24px;
+      color: var(--text-main);
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ============ TOP HERO BAR ============ */
+
+    .hero-bar {
+      width: 100%;
+      border-radius: 22px;
+      background: radial-gradient(circle at 5% 0%, #2842a0 0, #071635 52%, #020816 100%);
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      box-shadow: 0 24px 40px rgba(15, 23, 42, 0.3);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      background: rgba(7, 20, 53, 0.5);
+    }
+
+    .tag-pill.primary {
+      border: none;
+      background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
+      color: #2b1900;
+      box-shadow: 0 0 0 1px rgba(255, 245, 214, 0.4),
+        0 13px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.25;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 0.95;
+      max-width: 580px;
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 0 0 auto;
+    }
+
+    .speaker-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 20% 0%, #ffe698 0, #ffcf4b 40%, #ffc331 52%, #19285d 78%, #020915 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.65);
+    }
+
+    .speaker-inner {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 0%, #233a92, #020515 72%);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .speaker-square {
+      width: 26px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid #ffd758;
+      position: relative;
+    }
+
+    .speaker-square::before,
+    .speaker-square::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -7px;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 215, 88, 0.8);
+    }
+
+    .speaker-square::after {
+      right: -13px;
+      width: 20px;
+      height: 28px;
+      opacity: 0.6;
+    }
+
+    .speaker-dot {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffd758;
+      box-shadow: 0 0 12px rgba(255, 215, 88, 0.9);
+    }
+
+    .hero-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 0%, rgba(255, 214, 102, 0.18), transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ============ GRID LAYOUT ============ */
+
+    .content {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .col-left,
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .section-heading.green {
+      color: #1fad4b;
+    }
+
+    .section-heading.green::before {
+      content: "";
+      width: 5px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+    }
+
+    .section-heading.blue {
+      color: #111827;
+    }
+
+    .section-heading.blue::before {
+      content: "";
+      width: 4px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1d4ed8, #2563eb);
+      margin-right: 1px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 24px rgba(148, 163, 184, 0.22);
+    }
+
+    .skill-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      box-shadow: 0 12px 24px rgba(34, 197, 94, 0.55);
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      flex-shrink: 0;
+    }
+
+    .skill-text h3 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .skill-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ============ ENHANCED WHY-CARD ============ */
+
+    .why-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 22px;
+      border: 1px solid #3b82f6;
+      box-shadow: 0 14px 30px rgba(148, 163, 184, 0.35);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .why-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.12), transparent 55%),
+        linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(191, 219, 254, 0.12));
+      pointer-events: none;
+    }
+
+    .why-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(148, 163, 184, 0.5);
+    }
+
+    .why-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .why-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      color: #1d4ed8;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .why-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid rgba(37, 99, 235, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(219, 234, 254, 0.95);
+    }
+
+    .why-card p {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: #111827;
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .why-card p::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #3b82f6, #22c55e);
+    }
+
+    /* ============ INFO CARDS ============ */
+
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .info-card {
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.45);
+    }
+
+    .info-when {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+
+    .info-duration {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .info-trainer {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+    }
+
+    .info-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .info-text h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.9;
+      margin-bottom: 2px;
+    }
+
+    .info-text p {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ============ RIGHT COLUMN IMAGE & CTA ============ */
+
+    .image-card {
+      background: #ffffff;
+      border-radius: var(--card-radius);
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #dde2f3;
+    }
+
+    .image-card img {
+      display: block;
+      width: 100%;
+      border-radius: 14px;
+    }
+
+    .cta-card {
+      background: radial-gradient(circle at 0% 0%, #2845b6 0, #081124 55%, #020812 100%);
+      border-radius: var(--card-radius);
+      padding: 26px 32px 22px;
+      color: #ffffff;
+      margin-top: 6px;
+      box-shadow: 0 24px 40px rgba(15, 23, 42, 0.55);
+      display: grid;
+      grid-template-columns: 1.4fr 1.1fr;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .cta-left h3 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .cta-left p {
+      font-size: 14px;
+      opacity: 0.92;
+      max-width: 440px;
+    }
+
+    .cta-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .cta-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 214, 122, 0.7);
+      background: rgba(255, 214, 102, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: -4px;
+    }
+
+    .cta-button {
+      border: none;
+      outline: none;
+      padding: 12px 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.7);
+      filter: brightness(1.03);
+    }
+
+    .cta-button:active {
+      transform: translateY(1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      filter: brightness(0.97);
+    }
+
+    .cta-meta {
+      margin-top: 4px;
+      display: flex;
+      gap: 40px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .cta-meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    /* ============ MODAL FORM ============ */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 22px 24px 20px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.55);
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .modal-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: #f3f4ff;
+      color: #4b5563;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: #e0e7ff;
+    }
+
+    .form-field {
+      margin-bottom: 10px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+    }
+
+    .form-field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      padding: 8px 16px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
+      color: #1f2937;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.03);
+    }
+
+    @media (max-width: 1024px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-card {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-right {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 16px;
+      }
+
+      .hero-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .hero-right {
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HERO -->
+    <header class="hero-bar">
+      <div class="hero-left">
+        <div class="hero-tags">
+          <div class="tag-pill primary">
+            <span class="pill-dot"></span>
+            Expression of Interest
+          </div>
+          <div class="tag-pill">
+            <span class="pill-dot"></span>
+            For Apprentice Electricians
+          </div>
+        </div>
+        <h1 class="hero-title">Automotive Electrical Diagnostics</h1>
+        <p class="hero-subtitle">
+          Learning core electrical skills through automotive audio systems
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="speaker-box">
+          <div class="speaker-inner">
+            <span class="speaker-dot"></span>
+            <div class="speaker-square"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <main class="content">
+      <!-- LEFT COLUMN -->
+      <section class="col-left">
+        <h2 class="section-heading green">What You'll Master</h2>
+
+        <div class="skill-list">
+          <article class="skill-card">
+            <div class="skill-icon">🔌</div>
+            <div class="skill-text">
+              <h3>Multimeter Testing</h3>
+              <p>Voltage, current &amp; resistance</p>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">🧩</div>
+            <div class="skill-text">
+              <h3>Fault Finding</h3>
+              <p>Systematic diagnostics</p>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">🧵</div>
+            <div class="skill-text">
+              <h3>Wiring Standards</h3>
+              <p>Proper termination</p>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">📊</div>
+            <div class="skill-text">
+              <h3>Signal Analysis</h3>
+              <p>RMS voltage &amp; gain</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="why-card">
+          <div class="why-content">
+            <div class="why-label">
+              <span class="why-icon">?</span>
+              <span>Why this course?</span>
+            </div>
+            <p>
+              Use car audio systems as a fun, engaging way to learn essential electrical skills.
+              No prior audio experience needed!
+            </p>
+          </div>
+        </div>
+
+        <div class="info-stack">
+          <article class="info-card info-when">
+            <div class="info-icon">📅</div>
+            <div class="info-text">
+              <h4>When</h4>
+              <p>Friday, 12pm onwards</p>
+            </div>
+          </article>
+
+          <article class="info-card info-duration">
+            <div class="info-icon">⏱</div>
+            <div class="info-text">
+              <h4>Duration</h4>
+              <p>2 Hours Workshop</p>
+            </div>
+          </article>
+
+          <article class="info-card info-trainer">
+            <div class="info-icon">👤</div>
+            <div class="info-text">
+              <h4>Trainer</h4>
+              <p>Jeremy Stratton</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <section class="col-right">
+        <h2 class="section-heading blue">Professional Skills You'll Learn</h2>
+
+        <div class="image-card">
+          <!-- Make sure this path matches where your infographic actually lives -->
+          <img src="Images/infographic.png" alt="Amp Up Your Factory Stereo: The Pro's Checklist" />
+        </div>
+
+        <section class="cta-card">
+          <div class="cta-left">
+            <h3>Ready to Get Started?</h3>
+            <p>
+              Join this hands-on workshop and learn professional testing techniques.
+            </p>
+          </div>
+
+          <div class="cta-right">
+            <div class="cta-badge">🏅</div>
+            <button class="cta-button" id="open-eoi">Register Your Interest</button>
+            <div class="cta-meta">
+              <div>
+                <div class="cta-meta-label">Email</div>
+                Jezaroony@gmail.com
+              </div>
+              <div>
+                <div class="cta-meta-label">Phone</div>
+                0430 390 722
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- EXPRESSION OF INTEREST MODAL -->
+  <div class="modal-backdrop" id="eoi-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="eoi-title">
+      <button class="modal-close" id="close-eoi" aria-label="Close form">&times;</button>
+      <h3 class="modal-title" id="eoi-title">Expression of Interest</h3>
+      <p class="modal-subtitle">
+        Fill in your details and we’ll get in touch about the Automotive Electrical Diagnostics workshop.
+      </p>
+      <form id="eoi-form">
+        <div class="form-field">
+          <label for="eoi-name">Full name</label>
+          <input type="text" id="eoi-name" name="name" required />
+        </div>
+        <div class="form-field">
+          <label for="eoi-email">Email</label>
+          <input type="email" id="eoi-email" name="email" required />
+        </div>
+        <div class="form-field">
+          <label for="eoi-company">Position at UON</label>
+          <input type="text" id="eoi-company" name="company" />
+        </div>
+        <div class="form-field">
+          <label for="eoi-message">Message (optional)</label>
+          <textarea id="eoi-message" name="message" placeholder="Number of apprentices, preferred dates, any questions..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancel-eoi">Cancel</button>
+          <button type="submit" class="btn-primary">Send Expression of Interest</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Modal open/close logic
+    const openBtn = document.getElementById('open-eoi');
+    const modal = document.getElementById('eoi-modal');
+    const closeBtn = document.getElementById('close-eoi');
+    const cancelBtn = document.getElementById('cancel-eoi');
+    const form = document.getElementById('eoi-form');
+
+    function openModal() {
+      modal.classList.add('open');
+      document.getElementById('eoi-name').focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+
+    // Close when clicking outside the modal
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    // On submit, build a mailto link to Jezaroony@gmail.com
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('eoi-name').value.trim();
+      const email = document.getElementById('eoi-email').value.trim();
+      const company = document.getElementById('eoi-company').value.trim();
+      const message = document.getElementById('eoi-message').value.trim();
+
+      const subject = encodeURIComponent('Expression of Interest - Automotive Electrical Diagnostics');
+      const bodyLines = [
+        'New Expression of Interest submission:',
+        '',
+        'Name: ' + name,
+        'Email: ' + email,
+        company ? 'Company / Organisation: ' + company : '',
+        '',
+        'Message:',
+        message || '(No additional message supplied)'
+      ].filter(Boolean);
+
+      const body = encodeURIComponent(bodyLines.join('\n'));
+
+      window.location.href = 'mailto:Jezaroony@gmail.com?subject=' + subject + '&body=' + body;
+
+      closeModal();
+    });
+  </script>
+</body>
+</html>
